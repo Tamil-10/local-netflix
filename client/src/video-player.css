@@ -1,0 +1,409 @@
+/* Video Player Container */
+.video-player-container {
+  width: 100%;
+  max-width: 1200px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.video-info {
+  text-align: center;
+}
+
+.video-info h2 {
+  font-size: 28px;
+  color: #fff;
+  margin-bottom: 10px;
+}
+
+/* Player Container - relative positioning for overlay */
+.player {
+  position: relative;
+  width: 100%;
+  background-color: #000;
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: none;
+}
+
+.player:hover {
+  cursor: default;
+}
+
+.player video {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Hidden preview video - completely removed from layout */
+.preview-video-hidden {
+  position: absolute;
+  visibility: hidden;
+  width: 0;
+  height: 0;
+  opacity: 0;
+  pointer-events: none;
+  top: -9999px;
+  left: -9999px;
+}
+
+/* Controls Overlay - positioned at bottom */
+.controls-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 12px;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.75) 0%, rgba(0, 0, 0, 0.5) 50%, rgba(0, 0, 0, 0) 100%);
+  transition: opacity 0.3s ease;
+  pointer-events: auto;
+}
+
+.controls-overlay.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Progress Bar Container */
+.progress-container {
+  width: 100%;
+  margin-bottom: 12px;
+  padding: 0;
+}
+
+.progress-bar {
+  position: relative;
+  width: 100%;
+  height: 12px;
+  cursor: pointer;
+  background-color: rgba(255, 255, 255, 0.2);
+  border-radius: 6px;
+  overflow: visible;
+}
+
+/* Buffered portion (gray) */
+.progress-buffered {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  background-color: rgba(255, 255, 255, 0.3);
+  border-radius: 6px;
+  pointer-events: none;
+  transition: width 0.1s linear;
+}
+
+/* Played portion (red) */
+.progress-played {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  background-color: #fe005a;
+  border-radius: 6px;
+  pointer-events: none;
+  transition: width 0.1s linear;
+}
+
+/* Progress thumb */
+.progress-thumb {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 16px;
+  height: 16px;
+  background-color: #fe005a;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.progress-bar:hover .progress-thumb {
+  opacity: 1;
+}
+
+.progress-bar:active .progress-thumb {
+  opacity: 1;
+}
+
+/* Progress tooltip (time on hover) */
+.progress-tooltip {
+  position: absolute;
+  bottom: 20px;
+  transform: translateX(-50%);
+  pointer-events: none;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Thumbnail preview canvas above the bar */
+.preview-canvas {
+  width: 160px;
+  height: 90px;
+  border-radius: 4px;
+  background-color: #000;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  margin-bottom: 4px;
+}
+
+.preview-time {
+  padding: 2px 6px;
+  background-color: rgba(0, 0, 0, 0.9);
+  color: #fff;
+  font-size: 11px;
+  border-radius: 3px;
+  white-space: nowrap;
+}
+
+/* Controls Row */
+.controls-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.controls-left,
+.controls-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Control Buttons */
+.control-btn {
+  padding: 8px 12px;
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background-color 0.2s, transform 0.1s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+  min-height: 40px;
+}
+
+.control-btn:hover:not(:disabled) {
+  background-color: rgba(255, 255, 255, 0.2);
+  transform: scale(1.05);
+}
+
+.control-btn:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+.control-btn:focus {
+  outline: 2px solid #fe005a;
+  outline-offset: 2px;
+}
+
+.control-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Play/Pause Button - larger */
+.play-pause-btn {
+  font-size: 24px;
+  min-width: 50px;
+  min-height: 50px;
+  background-color: rgba(255, 255, 255, 0.15);
+}
+
+/* Time Display Inline */
+.time-display-inline {
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  margin-left: 8px;
+}
+
+/* Controls Bottom (Autoplay) */
+.controls-bottom {
+  margin-top: 8px;
+  display: flex;
+  justify-content: center;
+}
+
+.autoplay-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  user-select: none;
+  color: #fff;
+  font-size: 14px;
+}
+
+.autoplay-toggle input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+  accent-color: #fe005a;
+}
+
+.autoplay-toggle:focus-within {
+  outline: 2px solid #fe005a;
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .controls-row {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .controls-left,
+  .controls-right {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .control-btn {
+    min-width: 44px;
+    min-height: 44px;
+    font-size: 16px;
+  }
+
+  .play-pause-btn {
+    min-width: 56px;
+    min-height: 56px;
+    font-size: 28px;
+  }
+
+  .time-display-inline {
+    font-size: 12px;
+  }
+}
+
+/* Play Prompt Overlay (for autoplay blocking) */
+.play-prompt-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  cursor: pointer;
+}
+
+.play-prompt-content {
+  text-align: center;
+  color: #fff;
+}
+
+.play-prompt-button {
+  padding: 16px 32px;
+  font-size: 24px;
+  background-color: #fe005a;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-bottom: 16px;
+  transition: background-color 0.2s, transform 0.1s;
+}
+
+.play-prompt-button:hover {
+  background-color: #ff0066;
+  transform: scale(1.05);
+}
+
+.play-prompt-button:active {
+  transform: scale(0.95);
+}
+
+.play-prompt-content p {
+  margin: 8px 0;
+  font-size: 16px;
+}
+
+.play-error-hint {
+  color: #ff6b6b;
+  font-size: 14px;
+  margin-top: 8px;
+}
+
+/* Debug Overlay */
+.debug-overlay {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background-color: rgba(0, 0, 0, 0.9);
+  color: #fff;
+  padding: 16px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-family: 'Courier New', monospace;
+  z-index: 200;
+  max-width: 400px;
+  max-height: 80vh;
+  overflow-y: auto;
+  border: 2px solid #fe005a;
+}
+
+.debug-content h3 {
+  margin: 0 0 12px 0;
+  color: #fe005a;
+  font-size: 14px;
+}
+
+.debug-info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.debug-info div {
+  line-height: 1.4;
+}
+
+.debug-info code {
+  background-color: rgba(255, 255, 255, 0.1);
+  padding: 2px 4px;
+  border-radius: 2px;
+  font-size: 11px;
+  word-break: break-all;
+}
+
+.error-text {
+  color: #ff6b6b;
+}
+
+/* Fullscreen adjustments */
+.player:fullscreen,
+.player:-webkit-full-screen,
+.player:-moz-full-screen,
+.player:-ms-fullscreen {
+  width: 100vw;
+  height: 100vh;
+  border-radius: 0;
+}
+
+.player:fullscreen video,
+.player:-webkit-full-screen video,
+.player:-moz-full-screen video,
+.player:-ms-fullscreen video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
